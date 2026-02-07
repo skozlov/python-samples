@@ -1,5 +1,4 @@
-def fibonacci(n):
-    assert isinstance(n, int), f"Not an int: {n}"
+def fibonacci(n: int) -> int:
     assert n >= 0, f"Negative value: {n}"
 
     if n <= 1:
