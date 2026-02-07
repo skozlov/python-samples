@@ -1,7 +1,8 @@
 def fibonacci(n):
-    if n < 0:
-        raise ValueError(f"Negative value: {n}")
-    elif n <= 1:
+    assert isinstance(n, int), f"Not an int: {n}"
+    assert n >= 0, f"Negative value: {n}"
+
+    if n <= 1:
         return n
     else:
         a, b = 0, 1
