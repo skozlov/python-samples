@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+from dataclasses import dataclass
 from typing import Callable, Never
 
 
@@ -13,9 +14,9 @@ class EmptyOption(Option[Never]):
 
 empty_option = EmptyOption()
 
+@dataclass(frozen=True)
 class Some[T](Option[T]):
-    def __init__(self, value: T):
-        self.value = value
+    value: T
 
     def flat_map(self, f: Callable[[T], Option[T]]):
         return f(self.value)

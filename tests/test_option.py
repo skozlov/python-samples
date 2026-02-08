@@ -13,7 +13,7 @@ class OptionTest(unittest.TestCase):
         for opt, expected in cases:
             with self.subTest(opt = opt, expected = expected):
                 match opt:
-                    case Some(value=value):
+                    case Some(value):
                         actual = str(value * 2)
                     case _:
                         actual = ""
