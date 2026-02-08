@@ -8,6 +8,9 @@ class Option[T](ABC):
     def flat_map[U](self, f: Callable[[T], Option[U]]) -> Option[U]:
         pass
 
+    def map[U](self, f: Callable[[T], U]) -> Option[U]:
+        return self.flat_map(lambda value: Some(f(value)))
+
     def filter(self, f: Callable[[T], bool]) -> Option[T]:
         return self.flat_map(lambda value: self if f(value) else empty_option)
 

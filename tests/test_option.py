@@ -18,6 +18,16 @@ class OptionTest(unittest.TestCase):
                     case _:
                         actual = ""
                 self.assertEqual(expected, actual)
+
+    def test_map(self):
+        cases: list[Tuple[Option[int], Option[str]]] = [
+            (empty_option, empty_option),
+            (Some(2), Some("2")),
+        ]
+        for opt, expected in cases:
+            with self.subTest(opt = opt, expected = expected):
+                self.assertEqual(expected, opt.map(lambda value: str(value)))
+
     def test_filter(self):
         cases: list[Tuple[Option[int], Option[int]]] = [
             (empty_option, empty_option),
