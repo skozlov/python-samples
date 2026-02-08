@@ -14,7 +14,6 @@ class EmptyOption(Option[Never]):
 empty_option = EmptyOption()
 
 class Some[T](Option[T]):
-    __match_args__ = ("value",)
     def __init__(self, value: T):
         self.value = value
 
