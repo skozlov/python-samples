@@ -5,8 +5,11 @@ from typing import Callable, Never
 
 class Option[T](ABC):
     @abstractmethod
-    def flat_map(self, f: Callable[[T], Option[T]]):
+    def flat_map[U](self, f: Callable[[T], Option[U]]) -> Option[U]:
         pass
+
+    def filter(self, f: Callable[[T], bool]) -> Option[T]:
+        return self.flat_map(lambda value: self if f(value) else empty_option)
 
 class EmptyOption(Option[Never]):
     def flat_map(self, f):
@@ -18,5 +21,5 @@ empty_option = EmptyOption()
 class Some[T](Option[T]):
     value: T
 
-    def flat_map(self, f: Callable[[T], Option[T]]):
+    def flat_map[U](self, f: Callable[[T], Option[U]]) -> Option[U]:
         return f(self.value)
